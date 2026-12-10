@@ -1,0 +1,31 @@
+# Conda environment for the MH6805 deep-learning notebooks - Linux / Windows WSL2 (NVIDIA GPU):
+#   tf_keras_learning.ipynb       (Week 23 - CNNs + SVM kernels/tuning)
+#   deep_learning_benchmark.ipynb (Week 24 - CNN training benchmark)
+#
+# Create and activate:
+#   conda env create -f conda-env-cuda.yaml
+#   conda activate tf-cuda
+#
+# 'tensorflow[and-cuda]' pulls the CUDA 12.5 / cuDNN 9.3 runtime libs via pip;
+# no system CUDA toolkit needed (Linux). NVIDIA driver >= 525.60.13 (Linux),
+# >= 528.33 (WSL2) - see the notebook intro.
+# macOS / Apple Silicon: use conda-env-macos.yaml instead.
+# Google Colab: TensorFlow and CUDA are preinstalled; nothing needed here
+# (the notebooks' google.colab imports only exist on Colab).
+#
+# Only the packages the notebooks import are listed; everything else
+# (numpy, keras, tensorboard, h5py, ...) is pulled in automatically as a
+# dependency of TensorFlow.
+name: tf-cuda
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # pinned: CUDA build of the verified TF version (see the notebook intro)
+      - 'tensorflow[and-cuda]==2.18.1'
+      # unpinned: stable APIs only (plotting, CSV, SVM + GridSearchCV)
+      - matplotlib
+      - pandas
+      - scikit-learn

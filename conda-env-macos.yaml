@@ -1,0 +1,32 @@
+# Conda environment for the MH6805 deep-learning notebooks - macOS / Apple Silicon:
+#   tf_keras_learning.ipynb       (Week 23 - CNNs + SVM kernels/tuning)
+#   deep_learning_benchmark.ipynb (Week 24 - CNN training benchmark)
+#
+# Create and activate:
+#   conda env create -f conda-env-macos.yaml
+#   conda activate tf-metal
+#
+# Verified combination: Python 3.12, Apple M4 Pro (see the notebook intro).
+# tensorflow-metal requires macOS 12.1+ / Apple Silicon and hard-caps
+# TensorFlow at <= 2.18.1.
+# Linux / Windows with an NVIDIA GPU: use conda-env-cuda.yaml instead.
+# Google Colab: TensorFlow and CUDA are preinstalled; nothing needed here
+# (the notebooks' google.colab imports only exist on Colab).
+#
+# Only the packages the notebooks import are listed; everything else
+# (numpy, keras, tensorboard, h5py, ...) is pulled in automatically as a
+# dependency of TensorFlow.
+name: tf-metal
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # pinned: verified combination (Python 3.12, Apple M4 Pro)
+      - tensorflow==2.18.1
+      - tensorflow-metal==1.2.0
+      # unpinned: stable APIs only (plotting, CSV, SVM + GridSearchCV)
+      - matplotlib
+      - pandas
+      - scikit-learn
