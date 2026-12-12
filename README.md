@@ -29,9 +29,9 @@ and an [illustrative prediction for digit 6](https://miro.medium.com/v2/resize:f
 | Platform | Backend and precision | Logged time | Logged time / epoch | Mean later epoch | Mean final val_accuracy |
 |---|---|---|---|---|---|
 | Apple M4 Pro | TensorFlow Metal, float32 | 309.027 s | 1.585 s | — | 97.57% |
-| Tesla T4 | TensorFlow CUDA, mixed_float16 | 222.101 s | 1.139 s | — | 98.03% |
-| A100 40 GB | TensorFlow CUDA, mixed_float16 | 154.339 s | 0.791 s | — | 98.04% |
-| **TPU v5e-1** | Keras/JAX with XLA, mixed_bfloat16 | **153.238 s** | 0.786 s | **0.082 s** | 98.04% |
+| NVIDIA T4 | TensorFlow CUDA, mixed_float16 | 222.101 s | 1.139 s | — | 98.03% |
+| NVIDIA A100 | TensorFlow CUDA, mixed_float16 | 154.339 s | 0.791 s | — | 98.04% |
+| **Google TPU V5E-1** | Keras/JAX with XLA, mixed_bfloat16 | **153.238 s** | 0.786 s | **0.082 s** | 98.04% |
 
 ## Techniques and models
 
@@ -77,10 +77,10 @@ order ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))*
 | Platform | Backend and precision | Batch | Five-fit time | Fit time / epoch | Best peak val_accuracy |
 |---|---|---:|---:|---:|---:|
 | Apple M4 Pro | TensorFlow Metal, float32 | 128 | 108.101 s | 2.162 s | 59.46% |
-| Tesla T4 | TensorFlow CUDA, mixed_float16 | 128 | 115.465 s | 2.309 s | 63.95% |
-| NVIDIA A100 40 GB | TensorFlow CUDA, mixed_float16 | 128 | 75.291 s | 1.506 s | 64.22% |
-| NVIDIA A100 40 GB | TensorFlow CUDA, mixed_float16 | 256 | 93.088 s | 1.862 s | 63.67% |
-| **TPU v5e-1** | **Keras/JAX with XLA, mixed_bfloat16** | **128** | **38.719 s** | **0.774 s** | **67.48%** |
+| NVIDIA T4 | TensorFlow CUDA, mixed_float16 | 128 | 115.465 s | 2.309 s | 63.95% |
+| NVIDIA A100 | TensorFlow CUDA, mixed_float16 | 128 | 75.291 s | 1.506 s | 64.22% |
+| NVIDIA A100 | TensorFlow CUDA, mixed_float16 | 256 | 93.088 s | 1.862 s | 63.67% |
+| **Google TPU V5E-1** | **Keras/JAX with XLA, mixed_bfloat16** | **128** | **38.719 s** | **0.774 s** | **67.48%** |
 
 ## Techniques and models
 
@@ -94,3 +94,10 @@ order ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))*
 - **Regularization:** L1 (0.01), L2 (0.01) and none via `kernel_regularizer`, with **Dropout(0.5)** on the dense layers (Question 2)
 
 *All sources modified from NTU MH6805 | Week 23 & 24.*
+
+# The Platforms
+|---|---|
+| **Apple M4 Pro** | ![Apple M4 Pro](./assets/Apple-mbp-m4pro.png) |
+| **NVIDIA Tesla T4** | ![NVIDIA Tesla T4](./assets/Nvidia-T4.jpg) |
+| **NVIDIA A100-SXM4-40GB** | ![NVIDIA A100-SXM4-40GB](./assets/NVIDIA-A100-SXM4-40GB.png) |
+| **Google TPU V5E-1** | ![Google TPU V5E-1](./assets/Google-TPU-v5e-1.jpeg) |
