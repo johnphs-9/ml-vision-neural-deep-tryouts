@@ -22,19 +22,9 @@ Yann LeCun and Corinna Cortes ([CC BY-SA 3.0](https://creativecommons.org/licens
 See also the [larger digit grid](https://miro.medium.com/v2/resize:fit:720/format:webp/1*VOP5sC-T2EWm8RmBNGpCUg.png)
 and an [illustrative prediction for digit 6](https://miro.medium.com/v2/resize:fit:398/format:webp/1*97QiGOFAXBZlo6JO6jRDVw.png).*
 
-### Workloads
+## Platform Results
 
-| Question | Test | Configurations | Fits × epochs |
-|---|---|---|---:|
-| Q1 | Optimizer | SGD, Adam, RMSprop on the base CNN | 3 × 10 |
-| Q2 | Network depth | Shallow CNN (one convolution) vs deep CNN (three) | 2 × 15 |
-| Q3 | Batch size | 512, 1024, 2048 on the base CNN | 3 × 15 |
-| Q4 | Activation in a deeper CNN | LeakyReLU (slope 0.1) vs ELU | 2 × 15 |
-| Q5 | Dropout placement | Early (before first pooling) vs late (after Dense, before Flatten), both at 0.5 | 2 × 15 |
-| Q6 | Activation in convolutional and hidden dense layers | Sigmoid, tanh, ReLU | 3 × 15 |
-| Q7 | Convolution filter size | 3 × 3 vs 5 × 5 | 2 × 15 |
-
-## Matched batch-1024 comparison
+- Batch size: 1024; Steps: 8
 
 | Platform | Backend and precision | Logged time | Logged time / epoch | Mean later epoch | Mean final val_accuracy |
 |---|---|---|---|---|---|
@@ -44,6 +34,16 @@ and an [illustrative prediction for digit 6](https://miro.medium.com/v2/resize:f
 | **TPU v5e-1** | Keras/JAX with XLA, mixed_bfloat16 | **153.238 s** | 0.786 s | **0.082 s** | 98.04% |
 
 ## Techniques and models
+
+| Question | Workload | Configurations | Fits × epochs |
+|---|---|---|---:|
+| Q1 | Optimizer | SGD, Adam, RMSprop on the base CNN | 3 × 10 |
+| Q2 | Network depth | Shallow CNN (one convolution) vs deep CNN (three) | 2 × 15 |
+| Q3 | Batch size | 512, 1024, 2048 on the base CNN | 3 × 15 |
+| Q4 | Activation in a deeper CNN | LeakyReLU (slope 0.1) vs ELU | 2 × 15 |
+| Q5 | Dropout placement | Early (before first pooling) vs late (after Dense, before Flatten), both at 0.5 | 2 × 15 |
+| Q6 | Activation in convolutional and hidden dense layers | Sigmoid, tanh, ReLU | 3 × 15 |
+| Q7 | Convolution filter size | 3 × 3 vs 5 × 5 | 2 × 15 |
 
 - **Convolutional Neural Networks (CNNs)** for 10-class MNIST classification (28x28 grayscale); base CNN: Conv2D(32, relu) -> MaxPooling -> Conv2D(64, relu) -> MaxPooling -> Flatten -> Dense(128, relu) -> softmax
 - **Optimizers:** SGD vs Adam vs RMSprop (Question 1); Adam is the default for Questions 2-7
@@ -70,14 +70,9 @@ https://github.com/johnphs-9/ml-vision-neural-deep-tryouts/blob/main/tf_keras_le
 order ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))*
 [Mike Krüger](https://www.flickr.com/photos/memoryleakx/13977181862/), [OliBac](https://www.flickr.com/photos/olibac/1426682852/), [Larry Johnson](https://www.flickr.com/photos/drljohnson/4608559939/), [Rob Bertholf](https://www.flickr.com/photos/robbertholf/20777375650/), [Martin Fisch](https://www.flickr.com/photos/marfis75/7002703410/).
 
-### Workloads
+## Platform Results
 
-| Question | Test | Configurations | Fits × epochs |
-|---|---|---|---:|
-| Q1 | Accelerator CNN · pooling | Max pooling vs average pooling | 2 × 10 |
-| Q2 | Accelerator CNN · regularization | L1 (0.01), L2 (0.01), or no kernel penalty, each with dropout (0.5) | 3 × 10 |
-
-## CNN platform comparison
+- CNN
 
 | Platform | Backend and precision | Batch | Five-fit time | Fit time / epoch | Best peak val_accuracy |
 |---|---|---:|---:|---:|---:|
@@ -89,8 +84,13 @@ order ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))*
 
 ## Techniques and models
 
+| Question | Workload | Configurations | Fits × epochs |
+|---|---|---|---:|
+| Q1 | Accelerator CNN · pooling | Max pooling vs average pooling | 2 × 10 |
+| Q2 | Accelerator CNN · regularization | L1 (0.01), L2 (0.01), or no kernel penalty, each with dropout (0.5) | 3 × 10 |
+
 - **Convolutional Neural Networks (CNNs)** for 5-class flower_photos classification (roses, daisy, dandelion, sunflowers, tulips): Rescaling -> Conv2D(32, relu) -> pooling -> Conv2D(64, relu) -> pooling -> Flatten -> Dense(128, relu) -> softmax; 180x180 RGB input, 80/20 train/val split, Adam + sparse categorical crossentropy (Questions 1-2)
 - **Pooling comparison:** MaxPooling2D vs AveragePooling2D (Question 1)
 - **Regularization:** L1 (0.01), L2 (0.01) and none via `kernel_regularizer`, with **Dropout(0.5)** on the dense layers (Question 2)
 
-All sources modified from NTU MH6805 | Week 23 & 24.
+*All sources modified from NTU MH6805 | Week 23 & 24.*
